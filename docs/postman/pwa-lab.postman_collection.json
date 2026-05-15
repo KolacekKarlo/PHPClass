@@ -1,0 +1,165 @@
+{
+  "info": {
+    "_postman_id": "pwa-lab-collection",
+    "name": "PWA Lab kolekcija",
+    "description": "Postman kolekcija za Lab 1 i Lab 2 — Poslužiteljske Web Aplikacije.\n\nImportaj i environment datoteku `pwa-local.postman_environment.json`.\nPostavi `base_url` varijablu na `http://localhost/test-student/public`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lab 1 — Provjera okruženja",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health",
+            "description": "Provjera da aplikacija radi.\n\nOčekivani odgovor (200 OK):\n```json\n{\"status\": \"ok\"}\n```\n\nPitanje: koji je Content-Type header?"
+          }
+        },
+        {
+          "name": "GET /health.php (detaljna dijagnostika)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health.php",
+            "description": "Detaljna dijagnostika: PHP verzija, OCI8 ekstenzija, Oracle konekcija.\n\nOtvorite u pregledniku za čitljiv prikaz."
+          }
+        },
+        {
+          "name": "GET /db-check",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/db-check",
+            "description": "Provjera veze s Oracle bazom.\n\nOčekivani odgovor (200 OK):\n```json\n{\"oracle\": \"ok\"}\n```\n\nAko je `fail`, provjeri .env podatke."
+          }
+        },
+        {
+          "name": "GET / (početna stranica)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/",
+            "description": "Početna stranica aplikacije.\n\nOčekivani Content-Type: text/html"
+          }
+        }
+      ]
+    },
+   
+    {
+      "name": "Lab 1 — API rute",
+      "item": [
+        {
+          "name": "GET /api/info",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/info",
+            "description": "API ruta bez parametra.\n\nOčekivani odgovor:\n```json\n{\"poruka\": \"Pozdrav, gost!\"}\n```\n\nContent-Type: application/json — usporedi s /demo/html!"
+          }
+        },
+        {
+          "name": "GET /api/info?ime=Ivan&prezime=Ivančić",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/info?ime=Ivan&prezime=Ivančić",
+            "description": "API ruta s query parametrom.\n\nOčekivani odgovor:\n```json\n{\"poruka\": \"Pozdrav, Ivan!\"}\n```"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lab 1 — HTTP analiza",
+      "item": [
+        {
+          "name": "GET /demo/html",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/demo/html",
+            "description": "Demo ruta koja vraća HTML odgovor.\n\nOčekivani statusni kod: 200\nOčekivani Content-Type: text/html\n\nUsporedi s /api/* rutama!"
+          }
+        },
+        {
+          "name": "GET /demo/status (201)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/demo/status",
+            "description": "Demo ruta koja vraća statusni kod 201 Created.\n\nPitanje: kada se koristi 201 umjesto 200?"
+          }
+        },
+        {
+          "name": "GET /demo/error (500)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/demo/error",
+            "description": "Demo ruta koja vraća statusni kod 500.\n\nPitanje: što znači 500 Internal Server Error? Tko je kriv — klijent ili server?"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lab 2 — Studenti",
+      "item": [
+        {
+          "name": "GET /api/studenti (lista)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/studenti",
+            "description": "Dohvat svih studenata.\n\nOčekivani odgovor (200 OK):\n```json\n{\n  \"success\": true,\n  \"data\": [{\"ID\":1,\"IME\":\"Ivan\",\"PREZIME\":\"Ivić\",...}, ...],\n  \"message\": \"OK\"\n}\n```"
+          }
+        },
+        {
+          "name": "GET /api/studenti?id={{id}} (jedan zapis)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/studenti?id={{id}}",
+            "description": "Dohvat jednog studenta po ID-u.\nPromijeni varijablu `id` u Environment-u.\n\nOčekivani odgovor (200 OK):\n```json\n{\n  \"success\": true,\n  \"data\": {\"ID\":1,\"IME\":\"Ivan\",\"PREZIME\":\"Ivić\",...},\n  \"message\": \"OK\"\n}\n```"
+          }
+        },
+        {
+          "name": "GET /api/studenti?id=999 (404 slučaj)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/studenti?id=999",
+            "description": "Nepostojeći student — treba vratiti 404.\n\nOčekivani odgovor (404 Not Found):\n```json\n{\n  \"success\": false,\n  \"data\": null,\n  \"message\": \"Student nije pronađen\"\n}\n```"
+          }
+        },
+        {
+          "name": "POST /api/studenti (kreiranje)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/studenti",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ime\": \"Pero\",\n  \"prezime\": \"Perić\",\n  \"email\": \"pero@example.com\",\n  \"username\": \"pperic\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "description": "Bonus Z6 — kreiranje novog studenta.\n\nOčekivani odgovor (201 Created):\n```json\n{\n  \"success\": true,\n  \"data\": null,\n  \"message\": \"Student kreiran\"\n}\n```"
+          }
+        },
+        {
+          "name": "POST /api/studenti (422 — nema obaveznih polja)",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/studenti",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "description": "Bonus Z5 — provjera validacije.\n\nOčekivani odgovor (422 Unprocessable Entity):\n```json\n{\n  \"success\": false,\n  \"data\": null,\n  \"message\": \"Polja ime, prezime, email i username su obavezna\"\n}\n```"
+          }
+        }
+      ]
+    }
+  ]
+}

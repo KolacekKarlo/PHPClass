@@ -1,0 +1,13 @@
+{
+  "name": "local/labosi",
+  "description": "Minimal PHP MVC skeleton (Oracle OCI8)",
+  "type": "project",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  }
+}
